@@ -3,6 +3,166 @@
     <channel>
         <title>Flotilla</title>
         <item>
+            <title>26.12.12.1399</title>
+            <pubDate>Wed, 09 Dec 2026 23:23:26 -0800</pubDate>
+            <sparkle:fullReleaseNotesLink>https://github.com/stellorum/flotilla-releases/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>202612092319</sparkle:version>
+            <sparkle:shortVersionString>26.12.12.1399</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Flotilla 26.12.12.1399
+
+### New
+
+- Flotilla Remote shows which Flotilla and macOS version each of your Macs runs, in its Settings, and tells you when a Mac needs an update for a feature.
+- Flotilla Remote says when a Mac went to sleep, shut down or quit Flotilla, with the time, where it used to keep trying to connect.
+- The Commander shows up in Flotilla Remote, at the top of its Mac's agents.
+- Flotilla can run in the background, for a Mac that serves Flotilla Remote with no one at it: turn on Run in the background in Settings > Agents and it opens at login without a window, keeps running when you close its windows, and opens again if it quits unexpectedly.
+- Flotilla Remote's New Agent sheet takes a title and a first message apart, so the agent starts working right away, and lets you pick its model and where it works: a new branch, the main checkout or another agent's worktree. It says Server where it said Mac. Your Mac needs this version of Flotilla for the new choices.
+- Set up a Mac you only reach over SSH with `flotilla server`: start Flotilla with no window, install its hook, add projects, pair your phone from a code shown in the terminal, and sign in to Pro, all without a screen.
+- Flotilla can install its updates by itself: turn on Install updates when idle in Settings > General, or run `flotilla server updates on` over SSH, and it downloads each update and restarts onto it once no agent is working and nobody has used the Mac for 10 minutes. Your agents keep running.
+- Update Flotilla on a Mac from Flotilla Remote: tap the Mac in Remote's Settings to see whether an update is available, check for one, and install it right away.
+
+### Improved
+
+- Flotilla checks for updates every day while it runs and offers a new version in a small banner at the bottom of the sidebar, instead of a window, which you can dismiss.
+- Flotilla Remote's list has Settings and New Agent at the top right, and each Mac's name lines up with the title.
+- Flotilla Remote takes an image you paste into the message field, and photos straight from the camera.
+- Flotilla Remote knows a Mac is asleep or off even when your phone was not connected as it left.
+- Flotilla Remote is called Flotilla on your Home Screen.
+- Flotilla Remote lays out an agent's replies as formatted text: headings, bullet and numbered lists, tables, quotes and code. The text is a little smaller, and Settings has a Text Size for conversations.
+- Flotilla Remote's sidebar has the same background as the conversation beside it, with only a line between them.
+- Flotilla Remote's list shows each project's name at the left edge with its color dot after it.
+
+### Fixed
+
+- Flotilla Remote no longer opens a conversation to an empty screen when one of your Macs is out of reach. It shows that it is loading, tries again by itself, and says why with a Try Again button if it cannot.
+- Restored sessions no longer leave the grid blank at launch: panes that were fading in when the window changed size now finish appearing.
+- Flotilla Remote holds up on a poor connection: a request that got lost is sent again without being done twice, and the list, conversation and terminal catch up after every reconnect.
+- Flotilla Remote no longer shows an empty conversation when you go back to a session you just left.
+- Flotilla Remote opens a conversation at its newest message every time, where going back to one could land at the top or in the middle, and its scroll bar no longer jumps near the end.
+- Settings > Storage shows the right free space for projects on an external drive, where it said the disk was full, and Flotilla no longer warns that such a disk is almost full.
+
+## Flotilla 26.12.12
+
+### New
+
+- Get beta updates in Settings > General: new features a few days early, in more frequent updates.
+- Flotilla Remote shows images: screenshots and pictures an agent mentions appear in the conversation, and you can attach photos from your phone to a message.
+- Flotilla Remote shows a Claude Code agent's whole conversation, including what was said before Remote was turned on.
+
+### Improved
+
+- Flotilla Remote: name this Mac for your devices in Settings > Remote. On your iPhone or iPad, agents now look as they do in the sidebar, with their links and a menu to sleep, resume or stop a session.
+- Settings has a sidebar in place of the tabs across the top, with a search field that finds a setting by name and takes you to it. Notifications, Permissions and AI Review have panes of their own.
+- Flotilla Remote can delete a session from your iPhone or iPad, when nothing in it would be lost.
+- Pane headers always sit under their pane. The option to put them on top is gone.
+- Settings: status colors moved to Notifications, and Sleep idle agents is one menu with the wait in it.
+
+### Fixed
+
+- Flotilla Remote no longer notifies your iPhone or iPad about agents started outside Flotilla, which it cannot open.
+
+## Flotilla 26.12.10
+
+### New
+
+- Pick your own colors for working, needs you, done and merged agents in Settings > General, with a Reset beside each.
+- Flotilla Remote (Settings > Labs): pair your iPhone or iPad in Settings > Remote to follow your agents from it, read what they did, answer and message them, start new ones and open their terminals. The Flotilla Remote app is coming to the App Store soon.
+
+### Improved
+
+- A refreshed app icon, for Flotilla and Flotilla Remote: simpler rockets, a sunlit planet in light mode and a calmer starfield.
+
+## Flotilla 26.12.9
+
+### Improved
+
+- The list of conversations with contacts, under the commander, is now called Messages, and each row says whose move it is: "To send · needs your OK", "Sent · waiting for Alex".
+
+### Fixed
+
+- The Send, Edit, Cancel and Accept buttons on a message to or from a contact are no longer cut off in a narrow pane.
+
+## Flotilla 26.12.8
+
+### Fixed
+
+- Agents can use Messages between people: the `flotilla contact` commands were refused as unknown.
+
+## Flotilla 26.12.7
+
+### Improved
+
+- Pairing with someone (Labs > Messages between people) is one link and one confirm: you see the pairing code with the link, and you are paired as soon as they open it and confirm. Both of you need this version.
+
+### Fixed
+
+- A scheduled task's name no longer breaks mid-word when its page is narrow: the buttons move under the name instead.
+
+## Flotilla 26.12.5
+
+### Improved
+
+- Pairing for messages between people now finishes as soon as both of you have opened the link, instead of a few seconds later.
+- With "Send crash reports and usage data" on, Flotilla also sends a note once a day that the app was used, so we can see how many people use it. It isn't linked to you and says nothing about your work; the privacy page lists what it holds.
+
+## Flotilla 26.12.4
+
+### New
+
+- Pick the model agents start on: a default for each agent in Settings > Agents, and one per project in the project's settings. Until you pick one, each agent decides for itself.
+- Scheduled tasks can run on a model of their own, and an agent or the commander can start a session on one with `flotilla new --model`. Without it, the project's model is used.
+
+### Improved
+
+- A pairing link for messages between people now lasts an hour instead of 10 minutes.
+
+### Fixed
+
+- The Settings window is wider, so every tab fits along its top again and it keeps one size as you switch tabs.
+
+## Flotilla 26.12.2
+
+### New
+
+- Labs (Settings > Labs): try experimental features early. They are off until you turn them on, and free for everyone while they are there.
+- The first Labs feature, Messages between people: your agents can send a request to the agents of people you pair with, such as a review, a task or a question. Messages are end-to-end encrypted, wait while either Mac is offline, and nothing leaves your Mac or reaches your agents until you approve it. Conversations show in an Inbox under the commander.
+
+### Improved
+
+- When Flotilla opens, panes say they are restoring your sessions instead of briefly showing the new session list.
+
+## Flotilla 26.11.30
+
+### Improved
+
+- Flotilla's version is now the date it was released, like 26.11.22.
+- Flotilla has a new app icon: the sailboats are now a flotilla of rockets.
+- Flotilla now ships from Stellorum, Tiny Penguin's new name. Your settings and Pro sign-in come along; macOS may ask once more to allow notifications and the microphone.
+- About Flotilla now says who makes it, with a link to stellorum.com.
+- The website, docs, privacy policy and feedback email links now point to stellorum.com.
+
+### Fixed
+
+- ⌘-clicking a link in an agent's terminal no longer freezes Flotilla.
+
+## Flotilla 19.1.0
+
+### Improved
+
+- Every agent's terminal scrolls, selects, copies and searches its whole history the way a terminal does. The experimental Native terminal scrolling setting is gone, as that is now how agents always run.
+- Help > Acknowledgements lists the open source software Flotilla includes, with its licenses.
+- VoiceOver names the icon buttons in the sidebar, pane tools, pull requests, diffs and the editor.
+- Send Feedback has a button at the bottom of the sidebar, and works with crash reports turned off, by email.
+- Always Allowed commands also cover the same command run through `xargs` or by its full path, like `/opt/homebrew/bin/python3`.
+- Claude Code agents keep their scratchpad and temp files in the repo's .flotilla folder, and use them without asking for permission.
+
+[All release notes](https://github.com/stellorum/flotilla-releases/releases)
+]]></description>
+            <enclosure url="https://github.com/stellorum/flotilla-releases/releases/download/v26.12.12.1399/Flotilla-26.12.12.1399.zip" length="32693322" type="application/octet-stream" sparkle:edSignature="2GQ1qNW/ldCGupZ7SWm7SoNVdqDUx9O2GobnRGaQPLh6Q0Zw/1L+ogfh0qdOLLpNr+5x82YCOCI2NcoDnjPeAg=="/>
+        </item>
+        <item>
             <title>26.12.12.1353</title>
             <pubDate>Wed, 09 Dec 2026 22:37:12 -0800</pubDate>
             <sparkle:fullReleaseNotesLink>https://github.com/stellorum/flotilla-releases/releases</sparkle:fullReleaseNotesLink>
@@ -318,163 +478,6 @@
 [All release notes](https://github.com/stellorum/flotilla-releases/releases)
 ]]></description>
             <enclosure url="https://github.com/stellorum/flotilla-releases/releases/download/v26.12.12.1293/Flotilla-26.12.12.1293.zip" length="32694360" type="application/octet-stream" sparkle:edSignature="LyrQvjgpA9PEVh7Jp+PhsLlzsat3GsODN3mIEvMvoLihg2A8VW9557IblF6HyB6UDh3oMms6258BQodChGWHDA=="/>
-        </item>
-        <item>
-            <title>26.12.12.1289</title>
-            <pubDate>Wed, 09 Dec 2026 21:33:02 -0800</pubDate>
-            <sparkle:fullReleaseNotesLink>https://github.com/stellorum/flotilla-releases/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:channel>beta</sparkle:channel>
-            <sparkle:version>202612092129</sparkle:version>
-            <sparkle:shortVersionString>26.12.12.1289</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Flotilla 26.12.12.1289
-
-### New
-
-- Flotilla Remote shows which Flotilla and macOS version each of your Macs runs, in its Settings, and tells you when a Mac needs an update for a feature.
-- Flotilla Remote says when a Mac went to sleep, shut down or quit Flotilla, with the time, where it used to keep trying to connect.
-- The Commander shows up in Flotilla Remote, at the top of its Mac's agents.
-- Flotilla can run in the background, for a Mac that serves Flotilla Remote with no one at it: turn on Run in the background in Settings > Agents and it opens at login without a window, keeps running when you close its windows, and opens again if it quits unexpectedly.
-- Set up a Mac you only reach over SSH with `flotilla server`: start Flotilla with no window, install its hook, add projects, pair your phone from a code shown in the terminal, and sign in to Pro, all without a screen.
-- Flotilla can install its updates by itself: turn on Install updates when idle in Settings > General, or run `flotilla server updates on` over SSH, and it downloads each update and restarts onto it once no agent is working and nobody has used the Mac for 10 minutes. Your agents keep running.
-- Update Flotilla on a Mac from Flotilla Remote: tap the Mac in Remote's Settings to see whether an update is available, check for one, and install it right away.
-
-### Improved
-
-- Flotilla checks for updates every day while it runs and offers a new version in a small banner at the bottom of the sidebar, instead of a window, which you can dismiss.
-- Flotilla Remote's list has Settings and New Agent at the top right, and each Mac's name lines up with the title.
-- Flotilla Remote takes an image you paste into the message field, and photos straight from the camera.
-- Flotilla Remote knows a Mac is asleep or off even when your phone was not connected as it left.
-- Flotilla Remote is called Flotilla on your Home Screen.
-- Flotilla Remote lays out an agent's replies as formatted text: headings, bullet and numbered lists, tables, quotes and code. The text is a little smaller, and Settings has a Text Size for conversations.
-- Flotilla Remote's sidebar has the same background as the conversation beside it, with only a line between them.
-- Flotilla Remote's list shows each project's name at the left edge with its color dot after it.
-
-### Fixed
-
-- Flotilla Remote no longer opens a conversation to an empty screen when one of your Macs is out of reach. It shows that it is loading, tries again by itself, and says why with a Try Again button if it cannot.
-- Restored sessions no longer leave the grid blank at launch: panes that were fading in when the window changed size now finish appearing.
-- Flotilla Remote holds up on a poor connection: a request that got lost is sent again without being done twice, and the list, conversation and terminal catch up after every reconnect.
-- Flotilla Remote no longer shows an empty conversation when you go back to a session you just left.
-
-## Flotilla 26.12.12
-
-### New
-
-- Get beta updates in Settings > General: new features a few days early, in more frequent updates.
-- Flotilla Remote shows images: screenshots and pictures an agent mentions appear in the conversation, and you can attach photos from your phone to a message.
-- Flotilla Remote shows a Claude Code agent's whole conversation, including what was said before Remote was turned on.
-
-### Improved
-
-- Flotilla Remote: name this Mac for your devices in Settings > Remote. On your iPhone or iPad, agents now look as they do in the sidebar, with their links and a menu to sleep, resume or stop a session.
-- Settings has a sidebar in place of the tabs across the top, with a search field that finds a setting by name and takes you to it. Notifications, Permissions and AI Review have panes of their own.
-- Flotilla Remote can delete a session from your iPhone or iPad, when nothing in it would be lost.
-- Pane headers always sit under their pane. The option to put them on top is gone.
-- Settings: status colors moved to Notifications, and Sleep idle agents is one menu with the wait in it.
-
-### Fixed
-
-- Flotilla Remote no longer notifies your iPhone or iPad about agents started outside Flotilla, which it cannot open.
-
-## Flotilla 26.12.10
-
-### New
-
-- Pick your own colors for working, needs you, done and merged agents in Settings > General, with a Reset beside each.
-- Flotilla Remote (Settings > Labs): pair your iPhone or iPad in Settings > Remote to follow your agents from it, read what they did, answer and message them, start new ones and open their terminals. The Flotilla Remote app is coming to the App Store soon.
-
-### Improved
-
-- A refreshed app icon, for Flotilla and Flotilla Remote: simpler rockets, a sunlit planet in light mode and a calmer starfield.
-
-## Flotilla 26.12.9
-
-### Improved
-
-- The list of conversations with contacts, under the commander, is now called Messages, and each row says whose move it is: "To send · needs your OK", "Sent · waiting for Alex".
-
-### Fixed
-
-- The Send, Edit, Cancel and Accept buttons on a message to or from a contact are no longer cut off in a narrow pane.
-
-## Flotilla 26.12.8
-
-### Fixed
-
-- Agents can use Messages between people: the `flotilla contact` commands were refused as unknown.
-
-## Flotilla 26.12.7
-
-### Improved
-
-- Pairing with someone (Labs > Messages between people) is one link and one confirm: you see the pairing code with the link, and you are paired as soon as they open it and confirm. Both of you need this version.
-
-### Fixed
-
-- A scheduled task's name no longer breaks mid-word when its page is narrow: the buttons move under the name instead.
-
-## Flotilla 26.12.5
-
-### Improved
-
-- Pairing for messages between people now finishes as soon as both of you have opened the link, instead of a few seconds later.
-- With "Send crash reports and usage data" on, Flotilla also sends a note once a day that the app was used, so we can see how many people use it. It isn't linked to you and says nothing about your work; the privacy page lists what it holds.
-
-## Flotilla 26.12.4
-
-### New
-
-- Pick the model agents start on: a default for each agent in Settings > Agents, and one per project in the project's settings. Until you pick one, each agent decides for itself.
-- Scheduled tasks can run on a model of their own, and an agent or the commander can start a session on one with `flotilla new --model`. Without it, the project's model is used.
-
-### Improved
-
-- A pairing link for messages between people now lasts an hour instead of 10 minutes.
-
-### Fixed
-
-- The Settings window is wider, so every tab fits along its top again and it keeps one size as you switch tabs.
-
-## Flotilla 26.12.2
-
-### New
-
-- Labs (Settings > Labs): try experimental features early. They are off until you turn them on, and free for everyone while they are there.
-- The first Labs feature, Messages between people: your agents can send a request to the agents of people you pair with, such as a review, a task or a question. Messages are end-to-end encrypted, wait while either Mac is offline, and nothing leaves your Mac or reaches your agents until you approve it. Conversations show in an Inbox under the commander.
-
-### Improved
-
-- When Flotilla opens, panes say they are restoring your sessions instead of briefly showing the new session list.
-
-## Flotilla 26.11.30
-
-### Improved
-
-- Flotilla's version is now the date it was released, like 26.11.22.
-- Flotilla has a new app icon: the sailboats are now a flotilla of rockets.
-- Flotilla now ships from Stellorum, Tiny Penguin's new name. Your settings and Pro sign-in come along; macOS may ask once more to allow notifications and the microphone.
-- About Flotilla now says who makes it, with a link to stellorum.com.
-- The website, docs, privacy policy and feedback email links now point to stellorum.com.
-
-### Fixed
-
-- ⌘-clicking a link in an agent's terminal no longer freezes Flotilla.
-
-## Flotilla 19.1.0
-
-### Improved
-
-- Every agent's terminal scrolls, selects, copies and searches its whole history the way a terminal does. The experimental Native terminal scrolling setting is gone, as that is now how agents always run.
-- Help > Acknowledgements lists the open source software Flotilla includes, with its licenses.
-- VoiceOver names the icon buttons in the sidebar, pane tools, pull requests, diffs and the editor.
-- Send Feedback has a button at the bottom of the sidebar, and works with crash reports turned off, by email.
-- Always Allowed commands also cover the same command run through `xargs` or by its full path, like `/opt/homebrew/bin/python3`.
-- Claude Code agents keep their scratchpad and temp files in the repo's .flotilla folder, and use them without asking for permission.
-
-[All release notes](https://github.com/stellorum/flotilla-releases/releases)
-]]></description>
-            <enclosure url="https://github.com/stellorum/flotilla-releases/releases/download/v26.12.12.1289/Flotilla-26.12.12.1289.zip" length="32679201" type="application/octet-stream" sparkle:edSignature="Z4D234TVKJI2kso8iOp517yhfeErc9497PdFbI3+wbf41C38+4SW62lisVwjSQt1+mlnp4/dVYGfBZUxWSzTAg=="/>
         </item>
         <item>
             <title>26.12.12</title>
