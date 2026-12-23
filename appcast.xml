@@ -3,6 +3,267 @@
     <channel>
         <title>Flotilla</title>
         <item>
+            <title>26.12.22.1271</title>
+            <pubDate>Tue, 22 Dec 2026 21:30:56 -0800</pubDate>
+            <sparkle:fullReleaseNotesLink>https://github.com/stellorum/flotilla-releases/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:channel>beta</sparkle:channel>
+            <sparkle:version>202612222111</sparkle:version>
+            <sparkle:shortVersionString>26.12.22.1271</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## Flotilla 26.12.22.1271
+
+### New
+
+- Agents can send each other files and images, including agents on your servers and back: `flotilla send <agent> <message> --file <path>`, up to 5 MB a file. An image an agent sends shows as a picture in the Chat tab.
+- Claude accounts without plan limits, like an API key, Bedrock, Vertex or an Enterprise seat, show what your agents spent today and in the last 7 days in the usage gauge at the bottom of the sidebar, estimated at list price as /usage does.
+- `flotilla settings` covers the Commander, review requests and AI Review settings too, such as `flotilla settings set commander.runs codex` or `flotilla settings set ai-review.how-many thorough`, on a Mac with the app or only the server.
+- A grid at the top of the sidebar shows every agent on all your servers as a small square, one row per server, led by its icon (click it for how the server is doing, what it runs and a button to its settings): its fill, shape and symbol say whether it is working, needs you, done or stopped, and a line under the squares gives each project's color. Rest the pointer on one to see what its agent is doing and click it to open the agent. The agents that need you are listed under the grid, the longest waiting first. The count of who needs you, who's working and who's done heads the grid: click it to fold the grid away, and again to bring it back.
+- Star a session from its menu in the sidebar to list it under Starred near the top, across all your servers. It stays in its project too.
+- Give each Mac an icon in Settings > Remote. It starts as your kind of Mac, leads its row of the grid and its tab on every device, so two Macs of the same kind are easy to tell apart. Pick from the Macs, letters, numbers and dozens of pictures.
+- Pasting a very long text (over 4,000 characters) into a message in the Chat tab attaches it as Pasted text.txt instead of filling the message.
+- A server that is offline says so in the grid: its row is marked Offline, its squares turn gray, and its agents leave the count until it is back. Its agents' rows in the sidebar say offline too.
+- Click a link to a file in the Chat tab of an agent on one of your servers to open it: on GitHub when the file there is the agent's current version, otherwise on a page of its own at the line it points to.
+
+### Improved
+
+- Agents that an agent starts run in the background instead of opening a pane beside you, and each project learns from what you do with them: keep opening them and new ones open in a pane. Ask for "a new pane" or "in the background" to choose for one, or pick the default under Edit Project. On a server they never open a pane there.
+- Your own long messages in the Chat tab fold to 20 lines until you click Show All.
+- Another agent's message waiting under Queued in the Chat tab shows in its gray, folded bubble, faded like your queued messages, instead of a blue bubble like your own.
+- The sidebar puts the Commander first, then the grid, Starred and a Projects heading, with the tabs that pick the server whose projects are listed moved down under it from the top of the sidebar.
+- The other Macs you control with Remote are called servers, on the Mac and in `flotilla` commands' help: Add a Server, the Servers list and Connect my servers by account. Your own Mac stays This Mac.
+- Project and status colors share twelve presets that are stronger and easier to see, each with one color for dark mode and one for light mode. Pick a preset or any custom color for each status in Settings > Notifications.
+- The status colors you pick in Settings > Notifications color the agents on your other servers in this Mac's sidebar too.
+- You can delete a session whose PR is still open: the PR and its pushed commits stay on GitHub. Only uncommitted changes and commits that aren't pushed still stop a delete. Deleting completed sessions still waits for their PRs to be merged or closed.
+
+### Fixed
+
+- A web address written out without a link, like the PR an agent mentions in the Chat tab, is a link you can click there and in PR descriptions and comments.
+- Agents keep Accessibility and Input Monitoring when Flotilla updates, instead of macOS turning them off again. macOS gives these two to tmux, which agents run in, rather than to Flotilla: Setup now checks and asks for them on tmux, the built-in one or yours, so allow tmux once more there after this update.
+- Keep the Mac awake while agents work now counts agents working in the background with no pane open, and holds the Mac awake on a Mac that runs only the Flotilla server.
+- With Keep the display on, the Mac no longer locks while agents run, between their turns too, so agents can keep using Simulator and other apps. The screen saver stays off as well.
+- A message you send in the Chat tab while the agent is working goes straight under Queued, instead of showing in the conversation and again under Queued. Send Now shows once the agent has it queued.
+- A message the agent takes right after you send it no longer stays under Queued in the Chat tab, with Send Now, while the conversation already shows it said.
+- Removing or editing a queued message in the Chat tab clears messages stuck under Queued that the agent had already taken, instead of sending them to it again.
+- Agents no longer stop to ask you before messaging each other: reporting back to the agent that started them, answering it, or writing to agents on your other servers now happens on its own, whatever permission mode each agent runs in.
+- The confirmation for auto-approving permission requests shows its checkbox as soon as it opens, instead of a blank space until you clicked there.
+
+## Flotilla 26.12.19
+
+### New
+
+- Edit or remove a message an agent holds back: touch and hold it under Queued in Flotilla Remote, or right-click it in the Chat tab, and choose Edit… or Remove.
+- Run Flotilla with no desktop: `flotilla server install`, over SSH, runs its server with no app and no window, from your first login after the Mac starts (automatic login and SSH both count), and agents can still use simulators. `flotilla server install --at-boot` starts it with the Mac instead, before anyone logs in. Pair, add projects and sign in with the other `flotilla server` commands. Opening the app on that Mac takes over while it is open.
+- Update Flotilla from the command line: `flotilla server update` checks, downloads and installs the newest version and restarts onto it, with agents left running, and `flotilla server update check` only says whether there is one. A server with no app also updates itself while its agents are idle, once `flotilla settings set general.install-updates-when-idle on` is set.
+- Change Flotilla's settings from the command line, as over SSH: `flotilla settings` lists the ones that change what Flotilla does, by their pane in the Settings window, `flotilla settings set general.beta-updates on` changes one and `flotilla settings get` reads one. It works the same with the app open and on a server with no app. `flotilla server updates on|off` and `flotilla server name` are settings there now: `general.install-updates-when-idle` and `remote.name`.
+- Scheduled tasks in Flotilla Remote: a Scheduled tab next to Agents lists each Mac's scheduled tasks. Tap one for its briefing and runs, run it now, pause or resume it, and create, edit or delete tasks from your phone.
+- Flotilla Remote notifies you when a scheduled task's run needs you, and opens the run from the task's page.
+- Turn auto-approve on or off for an agent from Flotilla Remote: once Settings > Permissions allows it on the Mac, Auto-Approve Permission Requests is at the top of the agent's actions, its shield filled in with a checkmark while it's on.
+- Try Flotilla Remote without a Mac: tap Try the Demo on its first screen to look around made-up agents that answer, ask for approval, start, and have a terminal. Exit Demo at the bottom of the list goes back.
+
+- Control another Mac with Flotilla Remote (Labs): Remote now works both ways, so one switch in Settings > Labs covers what controls this Mac and the Macs it controls. In Settings > Remote, click Add Device on the other Mac, copy the link and paste it under Add a Mac on this one. The Projects tab then has a picker with This Mac and each paired Mac, with the paired ones in a menu beside This Mac once there are more than two: pick one to list its projects and agents, which open in panes with their real terminal beside your own. Their pull requests and links show under them in the sidebar and their pane, as your own agents' do. A dot on a Mac means an agent there needs you. Right-click one, or click ⋯ in its pane's header, for the actions its Mac offers.
+- Start an agent on another Mac from your own projects: once a paired Mac runs a Flotilla that supports it, the New Agent sheet shows Run on, with This Mac and each such Mac. Your project goes with the request, so the other Mac needs no setup and clones the repositories the first time. The sheet starts on the Mac the sidebar lists, else on the last one used for the project.
+- The Commander and the `flotilla` commands reach other Macs: `flotilla agents` lists agents there as `name@Mac`, `send`, `read`, `wait` and `open` take that name, and `flotilla new --on <Mac>` starts one there, on the model `--model` names. When that Mac has a project of its own on the same repositories, the agent starts in it instead of a fresh clone.
+- An agent started by an agent that auto-approves auto-approves too, here or with `--on` on another Mac that allows it, so it does not stop at a permission prompt nobody is watching. From a shell, `flotilla new --auto-approve` asks for it.
+- Running agents across several Macs: `flotilla macs` says how busy each Mac is (load, memory, disk, agents running), `flotilla act <agent>` stops, sleeps or deletes another agent here or on another Mac, and an agent on another Mac can answer the agent that wrote to it. Every agent is told about these commands, not only the Commander.
+- Control another Mac from a shell, as over SSH: `flotilla server macs add <link>` pairs with the Mac whose `flotilla server pair` printed the link, `flotilla server macs` lists the Macs this one controls, `flotilla server macs ssh <mac> <host>` runs one's terminals over SSH and `flotilla server macs remove <mac>` stops controlling it. `flotilla settings set labs.remote on` turns Remote on, and so does pairing.
+- A faster terminal for another Mac: give a paired Mac an SSH host in Settings > Remote and its agents' terminals run over SSH, the same way a local pane reaches its agent. It falls back to the relay when SSH does not answer and returns to SSH when it does.
+- A Chat tab on another Mac's agents: the conversation as Flotilla Remote shows it on a phone, with steps that open, replies, buttons for approvals and its questions to answer. A pane opens on it for a Mac reached only through the relay, and on the terminal for one reached over SSH; the tabs in the pane's header switch.
+- Connect your Macs by account: turn on Connect my Macs by account in Settings > Remote, on each Mac signed in to your Flotilla account, and they show up on each other right away, with no pairing link or code, ready to control. Over SSH: `flotilla server sign-in`, then `flotilla settings set remote.account-macs on`. Sign in to the same account in Flotilla Remote's Settings and your iPhone or iPad finds those Macs too, with no code to scan.
+- Settings > Remote has a Copy Link button beside the pairing code, for pairing from another Mac.
+- Update Flotilla on the servers this Mac controls, as Flotilla Remote can: each one in Settings > Remote says whether a newer Flotilla is out for it, with Check for Updates and Update Now to restart it onto the update. With three or more, Update All Servers updates them all at once, here and in Flotilla Remote's Settings.
+- Rename an agent from Flotilla Remote (touch and hold it, or its screen's menu, and choose Rename Session…) or with `flotilla rename [agent] <name>`. As on the Mac, only the name changes: its branch and checkout stay as they are.
+- Messages you send to a Claude Code agent while it works show at the bottom of its conversation in Flotilla Remote as Queued, instead of only once the agent takes them. Tap Send Now to hand them over at once, as ⌃X ⌃S does in its terminal.
+- Ask idle agents to fix their PRs: turn it on in Settings > GitHub, and when one of your agents' PRs gets new comments or failed checks, Flotilla tells that agent once it has stopped working, at each GitHub check. Each change is sent once, and an agent working on something is left alone.
+
+### Improved
+
+- Flotilla Remote never closes a pane on your Mac: Stop Session stops the agent and leaves it asleep in its pane, as Sleep Now does on the Mac, so Remote no longer has a separate Sleep Now. Rename Session… sits at the top of an agent's menu.
+- ⌥W closes a pane and stops its agent only when it is idle, leaving one at work running, as the × on a pane now does too. ⌥⇧W closes the pane and stops the agent either way. Opening a stopped agent again picks its conversation back up.
+- Agents with no pane go to sleep after 5 minutes idle, whatever Settings or their project say for sleep. Turn off Sleep When Idle in an agent's menu to keep it awake.
+- Messages from other agents look different from yours in Flotilla Remote and the Chat tab: gray and outlined, folded to their first lines until you tap them.
+- Claude agents know they can make artifacts for you, such as a report, a plan or the status of long work, and each one shows in the links under the agent's terminal.
+- A message you send in Flotilla Remote, or in the Chat tab of another Mac's agent, shows in the conversation the moment you send it, with Sending… under it until the Mac has it.
+- `flotilla server sign-in` takes the link from the sign-in email as it is.
+- When another Mac's SSH host does not let Flotilla in, Settings > Remote and `flotilla server macs ssh` say why, such as Flotilla needing Local Network access on this Mac, and how to fix it.
+- The "All agents finish" notification is off to start with. Turn it on in Settings > Notifications, or for your phone in Flotilla Remote's notification settings.
+- "All agents finished" waits for agents running with no pane too, not only the ones in a window.
+- Voice mode in Flotilla Remote keeps going when you leave the conversation: a bar at the bottom of the list, and of other agents, shows how it stands, takes you back with a tap, and mutes or ends it.
+- While the agent works on what you said in voice mode, Flotilla Remote says a word such as "On it" and plays a soft sound until it's done. Turn both off with Cues While Working in Settings > Voice Mode.
+- Voice mode replies sound clearer in headphones, which now get full-quality audio, and AirPods keep their high-quality link. Settings > Voice Mode says when only basic voices are on your phone and how to get a natural one.
+
+- Point at a finished conversation under Messages and click the checkmark to clear it from the list.
+- Every conversation with a contact, cleared or not, is listed under Details in Settings > Contacts. Click one to open it.
+- Flotilla Remote's list has its plus button at the bottom right, and Settings at the bottom left when the list sits beside an agent on an iPad or an unfolded iPhone. The New Agent project list is only as wide as its longest row, and names each project's Mac when you have several.
+
+### Fixed
+
+- Cancel in the quit prompt after closing the last window with its red button keeps the window open. Closing a window with its red button also asks first when panes show in it, as ⌘W does.
+- A conversation in Flotilla Remote and the Chat tab stays scrolled to its newest message when messages queue up, the agent's live line changes or the message box grows, unless you scrolled up. Scrolled more than a screen up, a button at the bottom right takes you back down.
+- Messages an agent already took no longer pile up under Queued in Flotilla Remote and the Chat tab, as they did for agents that also got messages from other Claude sessions or background tasks.
+- A message from another agent no longer cuts into what you are typing in its terminal. A Claude Code agent now gets it from Flotilla's hook, which wakes it if idle, without touching its message box. Other agents still have it typed in, but only after 5 seconds without typing, and keys you press while it goes in stay in your draft.
+- `--help` after any `flotilla` command prints its help: `flotilla server pair --help` no longer starts pairing.
+- After quitting Flotilla and opening it again, the `flotilla` command no longer says Flotilla is not running.
+
+- Muting in Flotilla Remote's voice mode stops it listening: what you say while muted is no longer sent once you unmute.
+- Opening an agent that was running in the background, or one still running after Flotilla restarts, no longer says to finish Claude Code's setup in its terminal.
+
+- In Remote, earlier turns that Claude Code wrote itself show as notices, not as your messages, whatever their format.
+- Starting several agents in a row no longer fails with an `index.lock` error while a ready worktree is still being checked out: the new agent waits for it.
+- Quitting Flotilla while it is checking out a worktree no longer leaves a half-made one for the next agent to start in: it is removed at the next launch.
+- Text you paste into Claude Code shows in Remote without the tags around it.
+- A message one agent sends another shows in its conversation under the sender's name, without the bracketed line Flotilla adds for the agent.
+- Typing in an agent's terminal from Flotilla Remote or another Mac no longer stalls when a keystroke is lost on the way.
+- Shell commands you run with `!` in Claude Code show in Remote's conversation as you run them, not only after reopening it.
+- An agent's terminal in Flotilla Remote draws itself again when some of its output was lost on the way, and comes back by itself once the Mac answers again or the agent is restarted.
+
+## Flotilla 26.12.13
+
+### New
+
+- Flotilla Remote shows which Flotilla and macOS version each of your Macs runs, in its Settings, and tells you when a Mac needs an update for a feature.
+- Flotilla Remote says when a Mac went to sleep, shut down or quit Flotilla, with the time, where it used to keep trying to connect.
+- The Commander shows up in Flotilla Remote, at the top of its Mac's agents.
+- Flotilla can run in the background, for a Mac that serves Flotilla Remote with no one at it: turn on Run in the background in Settings > Agents and it opens at login without a window, keeps running when you close its windows, and opens again if it quits unexpectedly.
+- Set up a Mac you only reach over SSH with `flotilla server`: start Flotilla with no window, install its hook, add projects, pair your phone from a code shown in the terminal, and sign in to Pro, all without a screen.
+- Flotilla can install its updates by itself: turn on Install updates when idle in Settings > General, or run `flotilla server updates on` over SSH, and it downloads each update and restarts onto it once no agent is working and nobody has used the Mac for 10 minutes. Your agents keep running.
+- Update Flotilla on a Mac from Flotilla Remote: tap the Mac in Remote's Settings to see whether an update is available, check for one, and install it right away.
+- Start an agent in Flotilla Remote the way you talk to one: + at the top opens a new conversation with every project to pick from, and the + beside a project's name opens one in that project. Your first message starts the agent, named after it. Two buttons over the message show which agent and model it runs, such as Claude Sonnet, and where it works: a new branch, the main checkout or another agent's worktree. Tap either to pick another. Your Mac needs this version of Flotilla for those choices.
+- Choose which notifications you get in Settings > Notifications: when all agents finish (on by default), when each agent finishes, when an agent needs you and when a message arrives. Notifications of finished work come only while Flotilla isn't in front, on the Mac and on your phone, and Flotilla Remote now shows when an agent needs you even while it is open, except for the conversation on screen. Flotilla Remote follows the Mac's choices, or keeps its own: tap the Mac in Remote's Settings, then Notifications.
+- Dictate a message in Flotilla Remote: while the message is empty, tap the microphone in the message box and talk. Your words appear as you speak, recognized on your iPhone or iPad, while bars beside them move with your voice. Tap the bars to stop, or just start typing.
+- Voice mode in Flotilla Remote: tap the waveform button where Send goes and talk with the agent hands-free. What you say is sent when you pause, and its replies and questions are read back in the voice you pick in Settings > Voice Mode. Answer a question by saying the option, or cut a reply short by talking. It keeps going with your phone locked, and pausing from your headphones or the lock screen ends it. Agents are told you're listening, so they keep their answers short. Everything is recognized and spoken on your iPhone or iPad.
+- Talk to the Commander from the waveform button at the top of Flotilla Remote's list. While you do, it hears whenever another agent finishes or needs you, tells you about it, and passes your answers on. Your Mac needs this version of Flotilla for that, and for agents to know you're listening.
+- Answer Claude's questions in Flotilla Remote: each one shows its options, with their descriptions, to tap, and a field for your own answer, where it used to show the question's raw text and send you to the terminal. Your Mac needs this version of Flotilla for that.
+
+- Settings > Setup lists the macOS permissions agents may need, such as Full Disk Access, Accessibility, Screen Recording, Automation and the camera, shows which Flotilla has, and lets you allow them ahead of time if you like, so a permission prompt doesn't wait on a Mac you're away from. If macOS later turns one of them off, as an update can, a small notice above the sidebar's footer says which, until you allow it again or dismiss it. Agents can now use the camera and script other apps.
+
+### Improved
+
+- The New Agent sheet's choice of where an agent starts opens a short list beside it instead of a menu as tall as the screen. Type to filter its checkouts and branches, or type any branch's name to use that one.
+- Notifications say more: a finished agent's notification shows the start of its last reply, where it only said Finished.
+- Flotilla checks for updates every day while it runs and offers a new version in a small banner at the bottom of the sidebar, instead of a window, which you can dismiss.
+- Flotilla Remote's list has Settings and New Agent at the top right, and each Mac's name lines up with the title.
+- Flotilla Remote takes an image you paste into the message field, and photos straight from the camera.
+- Send pictures with the first message to a new agent in Flotilla Remote, as with any other message. Your Mac needs this version of Flotilla for that.
+- Flotilla Remote knows a Mac is asleep or off even when your phone was not connected as it left.
+- Flotilla Remote is called Flotilla on your Home Screen.
+- Flotilla Remote lays out an agent's replies as formatted text: headings, bullet and numbered lists, tables, quotes and code. Code blocks sit in a card that scrolls sideways, with buttons to copy the code or open it full screen, and inline code shows on a light pill. The text is a little smaller, and Settings has a Text Size for conversations.
+- Flotilla Remote's sidebar has the same background as the conversation beside it, with only a line between them.
+- Flotilla Remote's list shows each project's name at the left edge with its color dot after it.
+- Flotilla Remote's list shows every project, even one with no agents yet, so you can start one from the + beside its name.
+- Touch and hold an agent in Flotilla Remote's list to stop its turn, put it to sleep, stop or delete it, or open its pull requests, without opening it.
+- Flotilla Remote sends a report when it crashes or freezes, so these can be fixed. It says where in the app's code it happened, never what you or your agents write, and you can turn it off in Settings.
+- When Claude Code stops on a screen of its own before it starts, such as picking a theme, trusting a folder or allowing MCP servers, the agent shows as needing you, with a notification, and Flotilla Remote shows a card with Open Terminal to answer it. Messages you send wait until you are done, where they could be typed into that screen.
+
+### Fixed
+
+- Flotilla Remote no longer freezes when you go back to the list with more than one Mac shown.
+- Flotilla Remote shows Claude Code's own notes in a conversation, such as a background task finishing, as a small gray line you can tap to read, where they looked like a message you sent, written in raw tags. Reminders and command output meant only for the agent no longer show at all, and slash commands show as you typed them.
+- An agent you start from the New Agent sheet without a name is named after its task again, where it could be called respond-using-json-format.
+- A Claude agent started with a first message, such as from Flotilla Remote or by a scheduled task, works on it right away, where Claude Code could read it as a folder and start with an empty prompt. If an agent still starts without its first message, Flotilla types it in and tells you, and an agent that quits as it starts says so instead of disappearing quietly.
+- Flotilla Remote no longer opens a conversation to an empty screen when one of your Macs is out of reach. It shows that it is loading, tries again by itself, and says why with a Try Again button if it cannot.
+- Restored sessions no longer leave the grid blank at launch: panes that were fading in when the window changed size now finish appearing.
+- Flotilla Remote holds up on a poor connection: a request that got lost is sent again without being done twice, and the list, conversation and terminal catch up after every reconnect.
+- Flotilla Remote no longer shows an empty conversation when you go back to a session you just left, even when you open it again right away.
+- Flotilla Remote opens a conversation at its newest message every time, where going back to one could land at the top or in the middle, and its scroll bar no longer jumps near the end.
+- Flotilla Remote no longer shows No Agent Selected on your iPhone after you tap a notification, start an agent, or the agent you are looking at ends: it opens the agent as soon as your Mac lists it, and goes back to the list when one ends.
+- Settings > Storage shows the right free space for projects on an external drive, where it said the disk was full, and Flotilla no longer warns that such a disk is almost full.
+- A message sent to an agent that is still starting, such as one from Flotilla Remote right after you start it, no longer takes the place of the task it was started with: it waits until the agent has taken that task.
+
+## Flotilla 26.12.12
+
+### New
+
+- Get beta updates in Settings > General: new features a few days early, in more frequent updates.
+- Flotilla Remote shows images: screenshots and pictures an agent mentions appear in the conversation, and you can attach photos from your phone to a message.
+- Flotilla Remote shows a Claude Code agent's whole conversation, including what was said before Remote was turned on.
+
+### Improved
+
+- Flotilla Remote: name this Mac for your devices in Settings > Remote. On your iPhone or iPad, agents now look as they do in the sidebar, with their links and a menu to sleep, resume or stop a session.
+- Settings has a sidebar in place of the tabs across the top, with a search field that finds a setting by name and takes you to it. Notifications, Permissions and AI Review have panes of their own.
+- Flotilla Remote can delete a session from your iPhone or iPad, when nothing in it would be lost.
+- Pane headers always sit under their pane. The option to put them on top is gone.
+- Settings: status colors moved to Notifications, and Sleep idle agents is one menu with the wait in it.
+
+### Fixed
+
+- Flotilla Remote no longer notifies your iPhone or iPad about agents started outside Flotilla, which it cannot open.
+
+## Flotilla 26.12.10
+
+### New
+
+- Pick your own colors for working, needs you, done and merged agents in Settings > General, with a Reset beside each.
+- Flotilla Remote (Settings > Labs): pair your iPhone or iPad in Settings > Remote to follow your agents from it, read what they did, answer and message them, start new ones and open their terminals. The Flotilla Remote app is coming to the App Store soon.
+
+### Improved
+
+- A refreshed app icon, for Flotilla and Flotilla Remote: simpler rockets, a sunlit planet in light mode and a calmer starfield.
+
+## Flotilla 26.12.9
+
+### Improved
+
+- The list of conversations with contacts, under the commander, is now called Messages, and each row says whose move it is: "To send · needs your OK", "Sent · waiting for Alex".
+
+### Fixed
+
+- The Send, Edit, Cancel and Accept buttons on a message to or from a contact are no longer cut off in a narrow pane.
+
+## Flotilla 26.12.8
+
+### Fixed
+
+- Agents can use Messages between people: the `flotilla contact` commands were refused as unknown.
+
+## Flotilla 26.12.7
+
+### Improved
+
+- Pairing with someone (Labs > Messages between people) is one link and one confirm: you see the pairing code with the link, and you are paired as soon as they open it and confirm. Both of you need this version.
+
+### Fixed
+
+- A scheduled task's name no longer breaks mid-word when its page is narrow: the buttons move under the name instead.
+
+## Flotilla 26.12.5
+
+### Improved
+
+- Pairing for messages between people now finishes as soon as both of you have opened the link, instead of a few seconds later.
+- With "Send crash reports and usage data" on, Flotilla also sends a note once a day that the app was used, so we can see how many people use it. It isn't linked to you and says nothing about your work; the privacy page lists what it holds.
+
+## Flotilla 26.12.4
+
+### New
+
+- Pick the model agents start on: a default for each agent in Settings > Agents, and one per project in the project's settings. Until you pick one, each agent decides for itself.
+- Scheduled tasks can run on a model of their own, and an agent or the commander can start a session on one with `flotilla new --model`. Without it, the project's model is used.
+
+### Improved
+
+- A pairing link for messages between people now lasts an hour instead of 10 minutes.
+
+### Fixed
+
+- The Settings window is wider, so every tab fits along its top again and it keeps one size as you switch tabs.
+
+## Flotilla 26.12.2
+
+### New
+
+- Labs (Settings > Labs): try experimental features early. They are off until you turn them on, and free for everyone while they are there.
+- The first Labs feature, Messages between people: your agents can send a request to the agents of people you pair with, such as a review, a task or a question. Messages are end-to-end encrypted, wait while either Mac is offline, and nothing leaves your Mac or reaches your agents until you approve it. Conversations show in an Inbox under the commander.
+
+### Improved
+
+- When Flotilla opens, panes say they are restoring your sessions instead of briefly showing the new session list.
+
+[All release notes](https://github.com/stellorum/flotilla-releases/releases)
+]]></description>
+            <enclosure url="https://github.com/stellorum/flotilla-releases/releases/download/v26.12.22.1271/Flotilla-26.12.22.1271.zip" length="41637434" type="application/octet-stream" sparkle:edSignature="bdopvAtDqJh9M8aCIiZ8dYPLt0Q+25RTioq+yHPhFzJkugf+gL116M0ehwUG9boWxMDouNA7LhBvqN1ujgMTCw=="/>
+        </item>
+        <item>
             <title>26.12.22.1233</title>
             <pubDate>Tue, 22 Dec 2026 20:37:18 -0800</pubDate>
             <sparkle:fullReleaseNotesLink>https://github.com/stellorum/flotilla-releases/releases</sparkle:fullReleaseNotesLink>
@@ -523,265 +784,6 @@
 [All release notes](https://github.com/stellorum/flotilla-releases/releases)
 ]]></description>
             <enclosure url="https://github.com/stellorum/flotilla-releases/releases/download/v26.12.22.1101/Flotilla-26.12.22.1101.zip" length="41635748" type="application/octet-stream" sparkle:edSignature="UfdhaidGrSR5YDyiWV46m9o/DY7O+w0mNKlvquwmFZ1AlEtsCmGAMFlr7RSDJlQKS8UQ8CTWdsz+manDupppAg=="/>
-        </item>
-        <item>
-            <title>26.12.22.578</title>
-            <pubDate>Tue, 22 Dec 2026 09:42:23 -0800</pubDate>
-            <sparkle:fullReleaseNotesLink>https://github.com/stellorum/flotilla-releases/releases</sparkle:fullReleaseNotesLink>
-            <sparkle:channel>beta</sparkle:channel>
-            <sparkle:version>202612220938</sparkle:version>
-            <sparkle:shortVersionString>26.12.22.578</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## Flotilla 26.12.22.578
-
-### New
-
-- Agents can send each other files and images, including agents on your servers and back: `flotilla send <agent> <message> --file <path>`, up to 5 MB a file. An image an agent sends shows as a picture in the Chat tab.
-- Claude accounts without plan limits, like an API key, Bedrock, Vertex or an Enterprise seat, show what your agents spent today and in the last 7 days in the usage gauge at the bottom of the sidebar, estimated at list price as /usage does.
-- `flotilla settings` covers the Commander, review requests and AI Review settings too, such as `flotilla settings set commander.runs codex` or `flotilla settings set ai-review.how-many thorough`, on a Mac with the app or only the server.
-- A grid at the top of the sidebar shows every agent on all your servers as a small square, one row per server, led by its icon (click it for how the server is doing, what it runs and a button to its settings): its fill, shape and symbol say whether it is working, needs you, done or stopped, and a line under the squares gives each project's color. Rest the pointer on one to see what its agent is doing and click it to open the agent. The agents that need you are listed under the grid, the longest waiting first. The count of who needs you, who's working and who's done heads the grid: click it to fold the grid away, and again to bring it back.
-- Star a session from its menu in the sidebar to list it under Starred near the top, across all your servers. It stays in its project too.
-- Give each Mac an icon in Settings > Remote. It starts as your kind of Mac, leads its row of the grid and its tab on every device, so two Macs of the same kind are easy to tell apart. Pick from the Macs, letters, numbers and dozens of pictures.
-- Pasting a very long text (over 4,000 characters) into a message in the Chat tab attaches it as Pasted text.txt instead of filling the message.
-- A server that is offline says so in the grid: its row is marked Offline, its squares turn gray, and its agents leave the count until it is back. Its agents' rows in the sidebar say offline too.
-
-### Improved
-
-- Agents that an agent starts run in the background instead of opening a pane beside you, and each project learns from what you do with them: keep opening them and new ones open in a pane. Ask for "a new pane" or "in the background" to choose for one, or pick the default under Edit Project. On a server they never open a pane there.
-- Your own long messages in the Chat tab fold to 20 lines until you click Show All.
-- Another agent's message waiting under Queued in the Chat tab shows in its gray, folded bubble, faded like your queued messages, instead of a blue bubble like your own.
-- The sidebar puts the Commander first, then the grid, Starred and a Projects heading, with the tabs that pick the server whose projects are listed moved down under it from the top of the sidebar.
-- The other Macs you control with Remote are called servers, on the Mac and in `flotilla` commands' help: Add a Server, the Servers list and Connect my servers by account. Your own Mac stays This Mac.
-- Project and status colors share twelve presets that are stronger and easier to see, each with one color for dark mode and one for light mode. Pick a preset or any custom color for each status in Settings > Notifications.
-- The status colors you pick in Settings > Notifications color the agents on your other servers in this Mac's sidebar too.
-- You can delete a session whose PR is still open: the PR and its pushed commits stay on GitHub. Only uncommitted changes and commits that aren't pushed still stop a delete. Deleting completed sessions still waits for their PRs to be merged or closed.
-
-### Fixed
-
-- Agents keep Accessibility and Input Monitoring when Flotilla updates, instead of macOS turning them off again. macOS gives these two to tmux, which agents run in, rather than to Flotilla: Setup now checks and asks for them on tmux, the built-in one or yours, so allow tmux once more there after this update.
-- Keep the Mac awake while agents work now counts agents working in the background with no pane open, and holds the Mac awake on a Mac that runs only the Flotilla server.
-- With Keep the display on, the Mac no longer locks while agents run, between their turns too, so agents can keep using Simulator and other apps. The screen saver stays off as well.
-- A message you send in the Chat tab while the agent is working goes straight under Queued, instead of showing in the conversation and again under Queued. Send Now shows once the agent has it queued.
-- A message the agent takes right after you send it no longer stays under Queued in the Chat tab, with Send Now, while the conversation already shows it said.
-- Removing or editing a queued message in the Chat tab clears messages stuck under Queued that the agent had already taken, instead of sending them to it again.
-- Agents no longer stop to ask you before messaging each other: reporting back to the agent that started them, answering it, or writing to agents on your other servers now happens on its own, whatever permission mode each agent runs in.
-- The confirmation for auto-approving permission requests shows its checkbox as soon as it opens, instead of a blank space until you clicked there.
-
-## Flotilla 26.12.19
-
-### New
-
-- Edit or remove a message an agent holds back: touch and hold it under Queued in Flotilla Remote, or right-click it in the Chat tab, and choose Edit… or Remove.
-- Run Flotilla with no desktop: `flotilla server install`, over SSH, runs its server with no app and no window, from your first login after the Mac starts (automatic login and SSH both count), and agents can still use simulators. `flotilla server install --at-boot` starts it with the Mac instead, before anyone logs in. Pair, add projects and sign in with the other `flotilla server` commands. Opening the app on that Mac takes over while it is open.
-- Update Flotilla from the command line: `flotilla server update` checks, downloads and installs the newest version and restarts onto it, with agents left running, and `flotilla server update check` only says whether there is one. A server with no app also updates itself while its agents are idle, once `flotilla settings set general.install-updates-when-idle on` is set.
-- Change Flotilla's settings from the command line, as over SSH: `flotilla settings` lists the ones that change what Flotilla does, by their pane in the Settings window, `flotilla settings set general.beta-updates on` changes one and `flotilla settings get` reads one. It works the same with the app open and on a server with no app. `flotilla server updates on|off` and `flotilla server name` are settings there now: `general.install-updates-when-idle` and `remote.name`.
-- Scheduled tasks in Flotilla Remote: a Scheduled tab next to Agents lists each Mac's scheduled tasks. Tap one for its briefing and runs, run it now, pause or resume it, and create, edit or delete tasks from your phone.
-- Flotilla Remote notifies you when a scheduled task's run needs you, and opens the run from the task's page.
-- Turn auto-approve on or off for an agent from Flotilla Remote: once Settings > Permissions allows it on the Mac, Auto-Approve Permission Requests is at the top of the agent's actions, its shield filled in with a checkmark while it's on.
-- Try Flotilla Remote without a Mac: tap Try the Demo on its first screen to look around made-up agents that answer, ask for approval, start, and have a terminal. Exit Demo at the bottom of the list goes back.
-
-- Control another Mac with Flotilla Remote (Labs): Remote now works both ways, so one switch in Settings > Labs covers what controls this Mac and the Macs it controls. In Settings > Remote, click Add Device on the other Mac, copy the link and paste it under Add a Mac on this one. The Projects tab then has a picker with This Mac and each paired Mac, with the paired ones in a menu beside This Mac once there are more than two: pick one to list its projects and agents, which open in panes with their real terminal beside your own. Their pull requests and links show under them in the sidebar and their pane, as your own agents' do. A dot on a Mac means an agent there needs you. Right-click one, or click ⋯ in its pane's header, for the actions its Mac offers.
-- Start an agent on another Mac from your own projects: once a paired Mac runs a Flotilla that supports it, the New Agent sheet shows Run on, with This Mac and each such Mac. Your project goes with the request, so the other Mac needs no setup and clones the repositories the first time. The sheet starts on the Mac the sidebar lists, else on the last one used for the project.
-- The Commander and the `flotilla` commands reach other Macs: `flotilla agents` lists agents there as `name@Mac`, `send`, `read`, `wait` and `open` take that name, and `flotilla new --on <Mac>` starts one there, on the model `--model` names. When that Mac has a project of its own on the same repositories, the agent starts in it instead of a fresh clone.
-- An agent started by an agent that auto-approves auto-approves too, here or with `--on` on another Mac that allows it, so it does not stop at a permission prompt nobody is watching. From a shell, `flotilla new --auto-approve` asks for it.
-- Running agents across several Macs: `flotilla macs` says how busy each Mac is (load, memory, disk, agents running), `flotilla act <agent>` stops, sleeps or deletes another agent here or on another Mac, and an agent on another Mac can answer the agent that wrote to it. Every agent is told about these commands, not only the Commander.
-- Control another Mac from a shell, as over SSH: `flotilla server macs add <link>` pairs with the Mac whose `flotilla server pair` printed the link, `flotilla server macs` lists the Macs this one controls, `flotilla server macs ssh <mac> <host>` runs one's terminals over SSH and `flotilla server macs remove <mac>` stops controlling it. `flotilla settings set labs.remote on` turns Remote on, and so does pairing.
-- A faster terminal for another Mac: give a paired Mac an SSH host in Settings > Remote and its agents' terminals run over SSH, the same way a local pane reaches its agent. It falls back to the relay when SSH does not answer and returns to SSH when it does.
-- A Chat tab on another Mac's agents: the conversation as Flotilla Remote shows it on a phone, with steps that open, replies, buttons for approvals and its questions to answer. A pane opens on it for a Mac reached only through the relay, and on the terminal for one reached over SSH; the tabs in the pane's header switch.
-- Connect your Macs by account: turn on Connect my Macs by account in Settings > Remote, on each Mac signed in to your Flotilla account, and they show up on each other right away, with no pairing link or code, ready to control. Over SSH: `flotilla server sign-in`, then `flotilla settings set remote.account-macs on`. Sign in to the same account in Flotilla Remote's Settings and your iPhone or iPad finds those Macs too, with no code to scan.
-- Settings > Remote has a Copy Link button beside the pairing code, for pairing from another Mac.
-- Update Flotilla on the servers this Mac controls, as Flotilla Remote can: each one in Settings > Remote says whether a newer Flotilla is out for it, with Check for Updates and Update Now to restart it onto the update. With three or more, Update All Servers updates them all at once, here and in Flotilla Remote's Settings.
-- Rename an agent from Flotilla Remote (touch and hold it, or its screen's menu, and choose Rename Session…) or with `flotilla rename [agent] <name>`. As on the Mac, only the name changes: its branch and checkout stay as they are.
-- Messages you send to a Claude Code agent while it works show at the bottom of its conversation in Flotilla Remote as Queued, instead of only once the agent takes them. Tap Send Now to hand them over at once, as ⌃X ⌃S does in its terminal.
-- Ask idle agents to fix their PRs: turn it on in Settings > GitHub, and when one of your agents' PRs gets new comments or failed checks, Flotilla tells that agent once it has stopped working, at each GitHub check. Each change is sent once, and an agent working on something is left alone.
-
-### Improved
-
-- Flotilla Remote never closes a pane on your Mac: Stop Session stops the agent and leaves it asleep in its pane, as Sleep Now does on the Mac, so Remote no longer has a separate Sleep Now. Rename Session… sits at the top of an agent's menu.
-- ⌥W closes a pane and stops its agent only when it is idle, leaving one at work running, as the × on a pane now does too. ⌥⇧W closes the pane and stops the agent either way. Opening a stopped agent again picks its conversation back up.
-- Agents with no pane go to sleep after 5 minutes idle, whatever Settings or their project say for sleep. Turn off Sleep When Idle in an agent's menu to keep it awake.
-- Messages from other agents look different from yours in Flotilla Remote and the Chat tab: gray and outlined, folded to their first lines until you tap them.
-- Claude agents know they can make artifacts for you, such as a report, a plan or the status of long work, and each one shows in the links under the agent's terminal.
-- A message you send in Flotilla Remote, or in the Chat tab of another Mac's agent, shows in the conversation the moment you send it, with Sending… under it until the Mac has it.
-- `flotilla server sign-in` takes the link from the sign-in email as it is.
-- When another Mac's SSH host does not let Flotilla in, Settings > Remote and `flotilla server macs ssh` say why, such as Flotilla needing Local Network access on this Mac, and how to fix it.
-- The "All agents finish" notification is off to start with. Turn it on in Settings > Notifications, or for your phone in Flotilla Remote's notification settings.
-- "All agents finished" waits for agents running with no pane too, not only the ones in a window.
-- Voice mode in Flotilla Remote keeps going when you leave the conversation: a bar at the bottom of the list, and of other agents, shows how it stands, takes you back with a tap, and mutes or ends it.
-- While the agent works on what you said in voice mode, Flotilla Remote says a word such as "On it" and plays a soft sound until it's done. Turn both off with Cues While Working in Settings > Voice Mode.
-- Voice mode replies sound clearer in headphones, which now get full-quality audio, and AirPods keep their high-quality link. Settings > Voice Mode says when only basic voices are on your phone and how to get a natural one.
-
-- Point at a finished conversation under Messages and click the checkmark to clear it from the list.
-- Every conversation with a contact, cleared or not, is listed under Details in Settings > Contacts. Click one to open it.
-- Flotilla Remote's list has its plus button at the bottom right, and Settings at the bottom left when the list sits beside an agent on an iPad or an unfolded iPhone. The New Agent project list is only as wide as its longest row, and names each project's Mac when you have several.
-
-### Fixed
-
-- Cancel in the quit prompt after closing the last window with its red button keeps the window open. Closing a window with its red button also asks first when panes show in it, as ⌘W does.
-- A conversation in Flotilla Remote and the Chat tab stays scrolled to its newest message when messages queue up, the agent's live line changes or the message box grows, unless you scrolled up. Scrolled more than a screen up, a button at the bottom right takes you back down.
-- Messages an agent already took no longer pile up under Queued in Flotilla Remote and the Chat tab, as they did for agents that also got messages from other Claude sessions or background tasks.
-- A message from another agent no longer cuts into what you are typing in its terminal. A Claude Code agent now gets it from Flotilla's hook, which wakes it if idle, without touching its message box. Other agents still have it typed in, but only after 5 seconds without typing, and keys you press while it goes in stay in your draft.
-- `--help` after any `flotilla` command prints its help: `flotilla server pair --help` no longer starts pairing.
-- After quitting Flotilla and opening it again, the `flotilla` command no longer says Flotilla is not running.
-
-- Muting in Flotilla Remote's voice mode stops it listening: what you say while muted is no longer sent once you unmute.
-- Opening an agent that was running in the background, or one still running after Flotilla restarts, no longer says to finish Claude Code's setup in its terminal.
-
-- In Remote, earlier turns that Claude Code wrote itself show as notices, not as your messages, whatever their format.
-- Starting several agents in a row no longer fails with an `index.lock` error while a ready worktree is still being checked out: the new agent waits for it.
-- Quitting Flotilla while it is checking out a worktree no longer leaves a half-made one for the next agent to start in: it is removed at the next launch.
-- Text you paste into Claude Code shows in Remote without the tags around it.
-- A message one agent sends another shows in its conversation under the sender's name, without the bracketed line Flotilla adds for the agent.
-- Typing in an agent's terminal from Flotilla Remote or another Mac no longer stalls when a keystroke is lost on the way.
-- Shell commands you run with `!` in Claude Code show in Remote's conversation as you run them, not only after reopening it.
-- An agent's terminal in Flotilla Remote draws itself again when some of its output was lost on the way, and comes back by itself once the Mac answers again or the agent is restarted.
-
-## Flotilla 26.12.13
-
-### New
-
-- Flotilla Remote shows which Flotilla and macOS version each of your Macs runs, in its Settings, and tells you when a Mac needs an update for a feature.
-- Flotilla Remote says when a Mac went to sleep, shut down or quit Flotilla, with the time, where it used to keep trying to connect.
-- The Commander shows up in Flotilla Remote, at the top of its Mac's agents.
-- Flotilla can run in the background, for a Mac that serves Flotilla Remote with no one at it: turn on Run in the background in Settings > Agents and it opens at login without a window, keeps running when you close its windows, and opens again if it quits unexpectedly.
-- Set up a Mac you only reach over SSH with `flotilla server`: start Flotilla with no window, install its hook, add projects, pair your phone from a code shown in the terminal, and sign in to Pro, all without a screen.
-- Flotilla can install its updates by itself: turn on Install updates when idle in Settings > General, or run `flotilla server updates on` over SSH, and it downloads each update and restarts onto it once no agent is working and nobody has used the Mac for 10 minutes. Your agents keep running.
-- Update Flotilla on a Mac from Flotilla Remote: tap the Mac in Remote's Settings to see whether an update is available, check for one, and install it right away.
-- Start an agent in Flotilla Remote the way you talk to one: + at the top opens a new conversation with every project to pick from, and the + beside a project's name opens one in that project. Your first message starts the agent, named after it. Two buttons over the message show which agent and model it runs, such as Claude Sonnet, and where it works: a new branch, the main checkout or another agent's worktree. Tap either to pick another. Your Mac needs this version of Flotilla for those choices.
-- Choose which notifications you get in Settings > Notifications: when all agents finish (on by default), when each agent finishes, when an agent needs you and when a message arrives. Notifications of finished work come only while Flotilla isn't in front, on the Mac and on your phone, and Flotilla Remote now shows when an agent needs you even while it is open, except for the conversation on screen. Flotilla Remote follows the Mac's choices, or keeps its own: tap the Mac in Remote's Settings, then Notifications.
-- Dictate a message in Flotilla Remote: while the message is empty, tap the microphone in the message box and talk. Your words appear as you speak, recognized on your iPhone or iPad, while bars beside them move with your voice. Tap the bars to stop, or just start typing.
-- Voice mode in Flotilla Remote: tap the waveform button where Send goes and talk with the agent hands-free. What you say is sent when you pause, and its replies and questions are read back in the voice you pick in Settings > Voice Mode. Answer a question by saying the option, or cut a reply short by talking. It keeps going with your phone locked, and pausing from your headphones or the lock screen ends it. Agents are told you're listening, so they keep their answers short. Everything is recognized and spoken on your iPhone or iPad.
-- Talk to the Commander from the waveform button at the top of Flotilla Remote's list. While you do, it hears whenever another agent finishes or needs you, tells you about it, and passes your answers on. Your Mac needs this version of Flotilla for that, and for agents to know you're listening.
-- Answer Claude's questions in Flotilla Remote: each one shows its options, with their descriptions, to tap, and a field for your own answer, where it used to show the question's raw text and send you to the terminal. Your Mac needs this version of Flotilla for that.
-
-- Settings > Setup lists the macOS permissions agents may need, such as Full Disk Access, Accessibility, Screen Recording, Automation and the camera, shows which Flotilla has, and lets you allow them ahead of time if you like, so a permission prompt doesn't wait on a Mac you're away from. If macOS later turns one of them off, as an update can, a small notice above the sidebar's footer says which, until you allow it again or dismiss it. Agents can now use the camera and script other apps.
-
-### Improved
-
-- The New Agent sheet's choice of where an agent starts opens a short list beside it instead of a menu as tall as the screen. Type to filter its checkouts and branches, or type any branch's name to use that one.
-- Notifications say more: a finished agent's notification shows the start of its last reply, where it only said Finished.
-- Flotilla checks for updates every day while it runs and offers a new version in a small banner at the bottom of the sidebar, instead of a window, which you can dismiss.
-- Flotilla Remote's list has Settings and New Agent at the top right, and each Mac's name lines up with the title.
-- Flotilla Remote takes an image you paste into the message field, and photos straight from the camera.
-- Send pictures with the first message to a new agent in Flotilla Remote, as with any other message. Your Mac needs this version of Flotilla for that.
-- Flotilla Remote knows a Mac is asleep or off even when your phone was not connected as it left.
-- Flotilla Remote is called Flotilla on your Home Screen.
-- Flotilla Remote lays out an agent's replies as formatted text: headings, bullet and numbered lists, tables, quotes and code. Code blocks sit in a card that scrolls sideways, with buttons to copy the code or open it full screen, and inline code shows on a light pill. The text is a little smaller, and Settings has a Text Size for conversations.
-- Flotilla Remote's sidebar has the same background as the conversation beside it, with only a line between them.
-- Flotilla Remote's list shows each project's name at the left edge with its color dot after it.
-- Flotilla Remote's list shows every project, even one with no agents yet, so you can start one from the + beside its name.
-- Touch and hold an agent in Flotilla Remote's list to stop its turn, put it to sleep, stop or delete it, or open its pull requests, without opening it.
-- Flotilla Remote sends a report when it crashes or freezes, so these can be fixed. It says where in the app's code it happened, never what you or your agents write, and you can turn it off in Settings.
-- When Claude Code stops on a screen of its own before it starts, such as picking a theme, trusting a folder or allowing MCP servers, the agent shows as needing you, with a notification, and Flotilla Remote shows a card with Open Terminal to answer it. Messages you send wait until you are done, where they could be typed into that screen.
-
-### Fixed
-
-- Flotilla Remote no longer freezes when you go back to the list with more than one Mac shown.
-- Flotilla Remote shows Claude Code's own notes in a conversation, such as a background task finishing, as a small gray line you can tap to read, where they looked like a message you sent, written in raw tags. Reminders and command output meant only for the agent no longer show at all, and slash commands show as you typed them.
-- An agent you start from the New Agent sheet without a name is named after its task again, where it could be called respond-using-json-format.
-- A Claude agent started with a first message, such as from Flotilla Remote or by a scheduled task, works on it right away, where Claude Code could read it as a folder and start with an empty prompt. If an agent still starts without its first message, Flotilla types it in and tells you, and an agent that quits as it starts says so instead of disappearing quietly.
-- Flotilla Remote no longer opens a conversation to an empty screen when one of your Macs is out of reach. It shows that it is loading, tries again by itself, and says why with a Try Again button if it cannot.
-- Restored sessions no longer leave the grid blank at launch: panes that were fading in when the window changed size now finish appearing.
-- Flotilla Remote holds up on a poor connection: a request that got lost is sent again without being done twice, and the list, conversation and terminal catch up after every reconnect.
-- Flotilla Remote no longer shows an empty conversation when you go back to a session you just left, even when you open it again right away.
-- Flotilla Remote opens a conversation at its newest message every time, where going back to one could land at the top or in the middle, and its scroll bar no longer jumps near the end.
-- Flotilla Remote no longer shows No Agent Selected on your iPhone after you tap a notification, start an agent, or the agent you are looking at ends: it opens the agent as soon as your Mac lists it, and goes back to the list when one ends.
-- Settings > Storage shows the right free space for projects on an external drive, where it said the disk was full, and Flotilla no longer warns that such a disk is almost full.
-- A message sent to an agent that is still starting, such as one from Flotilla Remote right after you start it, no longer takes the place of the task it was started with: it waits until the agent has taken that task.
-
-## Flotilla 26.12.12
-
-### New
-
-- Get beta updates in Settings > General: new features a few days early, in more frequent updates.
-- Flotilla Remote shows images: screenshots and pictures an agent mentions appear in the conversation, and you can attach photos from your phone to a message.
-- Flotilla Remote shows a Claude Code agent's whole conversation, including what was said before Remote was turned on.
-
-### Improved
-
-- Flotilla Remote: name this Mac for your devices in Settings > Remote. On your iPhone or iPad, agents now look as they do in the sidebar, with their links and a menu to sleep, resume or stop a session.
-- Settings has a sidebar in place of the tabs across the top, with a search field that finds a setting by name and takes you to it. Notifications, Permissions and AI Review have panes of their own.
-- Flotilla Remote can delete a session from your iPhone or iPad, when nothing in it would be lost.
-- Pane headers always sit under their pane. The option to put them on top is gone.
-- Settings: status colors moved to Notifications, and Sleep idle agents is one menu with the wait in it.
-
-### Fixed
-
-- Flotilla Remote no longer notifies your iPhone or iPad about agents started outside Flotilla, which it cannot open.
-
-## Flotilla 26.12.10
-
-### New
-
-- Pick your own colors for working, needs you, done and merged agents in Settings > General, with a Reset beside each.
-- Flotilla Remote (Settings > Labs): pair your iPhone or iPad in Settings > Remote to follow your agents from it, read what they did, answer and message them, start new ones and open their terminals. The Flotilla Remote app is coming to the App Store soon.
-
-### Improved
-
-- A refreshed app icon, for Flotilla and Flotilla Remote: simpler rockets, a sunlit planet in light mode and a calmer starfield.
-
-## Flotilla 26.12.9
-
-### Improved
-
-- The list of conversations with contacts, under the commander, is now called Messages, and each row says whose move it is: "To send · needs your OK", "Sent · waiting for Alex".
-
-### Fixed
-
-- The Send, Edit, Cancel and Accept buttons on a message to or from a contact are no longer cut off in a narrow pane.
-
-## Flotilla 26.12.8
-
-### Fixed
-
-- Agents can use Messages between people: the `flotilla contact` commands were refused as unknown.
-
-## Flotilla 26.12.7
-
-### Improved
-
-- Pairing with someone (Labs > Messages between people) is one link and one confirm: you see the pairing code with the link, and you are paired as soon as they open it and confirm. Both of you need this version.
-
-### Fixed
-
-- A scheduled task's name no longer breaks mid-word when its page is narrow: the buttons move under the name instead.
-
-## Flotilla 26.12.5
-
-### Improved
-
-- Pairing for messages between people now finishes as soon as both of you have opened the link, instead of a few seconds later.
-- With "Send crash reports and usage data" on, Flotilla also sends a note once a day that the app was used, so we can see how many people use it. It isn't linked to you and says nothing about your work; the privacy page lists what it holds.
-
-## Flotilla 26.12.4
-
-### New
-
-- Pick the model agents start on: a default for each agent in Settings > Agents, and one per project in the project's settings. Until you pick one, each agent decides for itself.
-- Scheduled tasks can run on a model of their own, and an agent or the commander can start a session on one with `flotilla new --model`. Without it, the project's model is used.
-
-### Improved
-
-- A pairing link for messages between people now lasts an hour instead of 10 minutes.
-
-### Fixed
-
-- The Settings window is wider, so every tab fits along its top again and it keeps one size as you switch tabs.
-
-## Flotilla 26.12.2
-
-### New
-
-- Labs (Settings > Labs): try experimental features early. They are off until you turn them on, and free for everyone while they are there.
-- The first Labs feature, Messages between people: your agents can send a request to the agents of people you pair with, such as a review, a task or a question. Messages are end-to-end encrypted, wait while either Mac is offline, and nothing leaves your Mac or reaches your agents until you approve it. Conversations show in an Inbox under the commander.
-
-### Improved
-
-- When Flotilla opens, panes say they are restoring your sessions instead of briefly showing the new session list.
-
-[All release notes](https://github.com/stellorum/flotilla-releases/releases)
-]]></description>
-            <enclosure url="https://github.com/stellorum/flotilla-releases/releases/download/v26.12.22.578/Flotilla-26.12.22.578.zip" length="41545273" type="application/octet-stream" sparkle:edSignature="jQ9xCNgSWGbbiaJ9TPYe5Ny9cDixn1cC6IeAceDoLnPHnO4N6PYSnC9nEIVh/U9Vcs4ouuByyZMoKkTyY4hJCA=="/>
         </item>
         <item>
             <title>26.12.19</title>
